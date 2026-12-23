@@ -34,4 +34,10 @@ void describe('codingChallengeFixes', () => {
       assert.equal(fs.existsSync('./data/static/codefixes/' + challenge + '.info.yml'), true, `Coding challenge ${challenge} does not have an info YAML file`)
     }
   })
+
+  void it('should use HTTPS for the LeanPub URL in redirectChallenge fix 1', () => {
+    const fix = fs.readFileSync('./data/static/codefixes/redirectChallenge_1.ts', 'utf-8')
+    assert.ok(fix.includes("'https://leanpub.com/juice-shop'"))
+    assert.ok(!fix.includes("'http://leanpub.com/juice-shop'"))
+  })
 })

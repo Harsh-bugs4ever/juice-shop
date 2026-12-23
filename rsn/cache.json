@@ -946,8 +946,12 @@
 		]
 	},
 	"redirectChallenge_1.ts": {
-		"added": [],
-		"removed": []
+		"added": [
+			9
+		],
+		"removed": [
+			9
+		]
 	},
 	"redirectChallenge_2.ts": {
 		"added": [],
