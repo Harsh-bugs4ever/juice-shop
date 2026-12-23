@@ -8,7 +8,7 @@ import fs from 'node:fs/promises'
 import { createWriteStream, globSync, statSync } from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
-import { execSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { parseArgs } from 'node:util'
 
 // archiver must be globally installed — Node.js does not search npm's global node_modules by default
@@ -16,7 +16,10 @@ import { parseArgs } from 'node:util'
 function loadArchiver () {
   const require = createRequire(import.meta.url)
   try {
-    const globalRoot = execSync('npm root -g', { encoding: 'utf8' }).trim()
+    const npmCli = path.resolve(path.dirname(process.execPath), process.platform === 'win32'
+      ? 'node_modules/npm/bin/npm-cli.js'
+      : '../lib/node_modules/npm/bin/npm-cli.js')
+    const globalRoot = execFileSync(process.execPath, [npmCli, 'root', '-g'], { encoding: 'utf8' }).trim()
     return require(path.join(globalRoot, 'archiver'))
   } catch {
     console.error('archiver is not installed. Run: npm install -g archiver')
